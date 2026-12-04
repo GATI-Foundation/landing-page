@@ -22,10 +22,7 @@ adds a column for each tool automatically.
 
 ## Tools still in development
 
-Set `status: "soon"` and leave `url` empty. The row, the pathway step and the
-footer then show "Coming soon" and nothing links out. The Labour Supply
-Dashboard (Assam first) is listed this way. At launch, add its URL, change the
-status to `"official"`, `"snapshot"` or `"live"`, and update its facts.
+
 
 ## Cache busting
 
