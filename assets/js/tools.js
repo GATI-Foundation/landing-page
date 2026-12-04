@@ -40,7 +40,7 @@ window.GATI_TOOLS = [
       {
         name: "StepStone, version 2 (beta)",
         note: "The next version of the StepStone dashboard, under review. Same postings, counted only within each sector's own occupations, with totals only (no employer names or links) and data notes on every page.",
-        url: "https://job-demand-version-v2.vercel.app/",   /* CONFIRM after importing GATI-Foundation/job-demand-version-v2 into Vercel */
+        url: "https://job-demand-version-v2.vercel.app/germany.html",   /* Vercel project job-demand-version-v2 (repo GATI-Foundation/job-demand-version-v2) */
         status: "beta"
       },
       {
