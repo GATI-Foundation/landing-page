@@ -52,7 +52,7 @@ window.GATI_TOOLS = [
       {
         name: "StepStone and BA combined",
         note: "Both sources in one view, so commercial postings can be read against official job-board data.",
-        url: "",                                         /* PLACEHOLDER: add the live URL at launch */
+        url: "https://beta-demand-dashboard-v2.vercel.app/",                                        
         status: "soon"
       }
     ]
