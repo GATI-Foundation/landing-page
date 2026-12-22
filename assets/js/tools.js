@@ -23,14 +23,14 @@ window.GATI_TOOLS = [
     lens: "Demand",
     question: "Where are employers hiring?",
     title: "Labour Demand Dashboard",
-    url: "https://beta-job-demand-version.vercel.app/",          /* main dashboard: BA data (repo GATI-Foundation/beta-job-demand-version). Its home page lists countries, so new countries appear there */
-    docs: "https://gati-dashboard-docs.vercel.app/ba/",
+    url: "https://beta-job-demand-version.vercel.app/",          /* main dashboard (repo GATI-Foundation/beta-job-demand-version). Its home page lists the countries, so new countries appear there without a change here */
+    docs: "https://gati-dashboard-docs.vercel.app/",          /* docs home links to each country's processing pages */
     icon: "bars",
-    summary: "Where employers in destination countries are hiring, by sector, occupation, region and type of employer, with the skills, language levels and visa support named in the postings. For Germany the dashboard reads every vacancy open on the Federal Employment Agency's job board in healthcare, hospitality, construction and logistics, and checks it against the agency's official vacancy, shortage and approval statistics. Further countries will be added to the same dashboard.",
+    summary: "Where employers abroad are hiring, by sector, occupation, region and type of employer. Each country's job postings come from a public job board or government open data, and every posting is coded to the same international classifications and shown in the same layout, so countries can be read side by side. Each dashboard states its source, dates, counts and limits in its data notes. New countries are added as their data is processed.",
     facts: [
-      ["Coverage", "Germany, by sector and state"],
-      ["Source", "Bundesagentur f\u00fcr Arbeit (BA) Jobb\u00f6rse"],
-      ["Collected", "22 December 2026"]
+      ["Coverage", "Healthcare, hospitality, construction and logistics, by region"],
+      ["Source", "Public job boards and government open data"],
+      ["Classification", "ISCO-08 occupations, ISIC Rev.4 employer sectors"]
     ],
     status: "snapshot",
     /* Other versions of this tool, shown as sub-rows under the main dashboard.
@@ -40,7 +40,7 @@ window.GATI_TOOLS = [
     versions: [
       {
         name: "StepStone version",
-        note: "Job postings from StepStone Germany published 6 May to 18 June 2026, for the same four sectors, with employers also classified to ISIC Rev.4 industries. Kept so the two sources can be compared.",
+        note: "Job postings from StepStone Germany published 6 May to 18 June 2026, for the same four sectors, with employers also classified to ISIC Rev.4 industries. Kept for comparison with the main dashboard.",
         url: "https://job-demand-dashboard.vercel.app/",
         docs: "https://gati-dashboard-docs.vercel.app/overview/pipeline-overview/",
         status: "snapshot"
