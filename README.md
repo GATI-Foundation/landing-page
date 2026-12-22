@@ -20,6 +20,15 @@ Edit `assets/js/tools.js`. Each entry becomes a row in the Tools section, a step
 in the pathway strip under the hero, and a link in the footer. The pathway strip
 adds a column for each tool automatically.
 
+Give each tool a `docs` link to its page on the documentation site
+(https://gati-dashboard-docs.vercel.app, repo `GATI-Foundation/gati-dashboard-docs`).
+It shows as a Documentation link under the tool's Open button. Versions of a tool
+can carry their own `docs` link too.
+
+The Labour Demand Dashboard links to the main dashboard, built on BA data, whose
+home page lists countries. New countries are added in that dashboard, not here.
+Its StepStone versions are listed under it as other versions.
+
 ## Tools still in development
 
 
