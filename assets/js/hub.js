@@ -25,15 +25,23 @@
     snapshot: ["status-snapshot", "Dated snapshot"],
     official: ["status-official", "Official and published sources"],
     beta:     ["status-beta", "Beta, in testing"],
+    experimental: ["status-experimental", "Experimental"],
     soon:     ["status-soon", "In development"]
   };
   var EXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 
+  /* Documentation link for a tool or a version, when it has a docs page */
+  function docsLink(o, label) {
+    if (!o.docs) return "";
+    return '<a class="doc-link" href="' + esc(o.docs) + '" target="_blank" rel="noopener" ' +
+      'aria-label="Documentation for ' + esc(label) + ', opens in a new tab">Documentation</a>';
+  }
+
   /* sub-rows for a tool that comes in several versions (for example by data source) */
   function versionsHtml(t) {
     if (!t.versions || !t.versions.length) return "";
-    return '<div class="versions"><span class="ver-head">Versions</span><ol>' +
+    return '<div class="versions"><span class="ver-head">' + esc(t.versionsLabel || "Versions") + '</span><ol>' +
       t.versions.map(function (v) {
         var vs = !v.url || v.status === "soon";
         var vst = STATUS[vs ? "soon" : v.status] || STATUS.official;
@@ -43,7 +51,8 @@
               'aria-label="Open the ' + esc(v.name) + ' version of the ' + esc(t.title) + ' in a new tab">Open ' + EXT + '</a>';
         return '<li class="ver' + (vs ? " is-soon" : "") + '">' +
           '<div class="ver-main"><b>' + esc(v.name) + '</b><span>' + esc(v.note) + '</span></div>' +
-          '<span class="status ' + vst[0] + '">' + vst[1] + '</span>' + go + '</li>';
+          '<span class="status ' + vst[0] + '">' + vst[1] + '</span>' +
+          '<div class="ver-act">' + go + docsLink(v, v.name + " (" + t.title + ")") + '</div></li>';
       }).join("") + '</ol></div>';
   }
 
@@ -70,10 +79,12 @@
     var title = soon ? esc(t.title)
       : '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.title) + '</a>';
     var multi = t.versions && t.versions.length;
-    var action = multi ? "" : soon
+    var hasMain = !!t.status;   /* a tool with versions can still have a main version of its own */
+    var action = (multi && !hasMain) ? "" : soon
       ? '<span class="btn btn-soon tool-go" aria-disabled="true">' + CLOCK + 'Coming soon</span>'
       : '<a class="btn btn-teal tool-go" href="' + esc(t.url) + '" target="_blank" rel="noopener" ' +
           'aria-label="Open ' + esc(t.title) + ' in a new tab">Open tool ' + EXT + '</a>';
+    if (action || t.docs) action = '<div class="tool-act">' + action + docsLink(t, t.title) + '</div>';
     return '<li class="tool reveal' + (soon ? " is-soon" : "") + '" id="tool-' + esc(t.id) + '">' +
       '<div class="tool-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[t.icon] || ICONS.bars) + '</svg></div>' +
       '<div>' +
@@ -82,7 +93,7 @@
         '<p>' + esc(t.summary) + '</p>' +
       '</div>' +
       '<dl class="facts">' + facts +
-        (multi ? "" : '<div><dt>Status</dt><dd><span class="status ' + st[0] + '">' + st[1] + '</span></dd></div>') +
+        ((multi && !hasMain) ? "" : '<div><dt>Status</dt><dd><span class="status ' + st[0] + '">' + st[1] + '</span></dd></div>') +
       '</dl>' +
       action +
       versionsHtml(t) +

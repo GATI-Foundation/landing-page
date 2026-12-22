@@ -121,7 +121,10 @@ a{color:inherit}
 .status-live{color:#1C8A5A}
 .status-snapshot{color:var(--gold-d)}
 .status-official{color:var(--teal)}
-.tool-go{align-self:center;justify-content:center;min-width:162px;white-space:nowrap}
+.tool-go{justify-content:center;min-width:162px;white-space:nowrap}
+.tool-act{align-self:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.doc-link{font-size:13.5px;font-weight:600;color:var(--teal);text-decoration:none;border-bottom:1px solid var(--mist);padding-bottom:1px;transition:color .15s,border-color .15s;white-space:nowrap}
+.doc-link:hover{color:var(--teal-900);border-bottom-color:var(--gold)}
 .btn-teal{background:var(--teal-900);color:#fff}
 .btn-teal:hover{background:var(--teal);transform:translateY(-1px)}
 
@@ -134,13 +137,16 @@ a{color:inherit}
 .ver-main b{display:block;font-size:15px;color:var(--teal-900)}
 .ver-main span{display:block;margin-top:2px;font-size:13.5px;line-height:1.5;color:var(--slate)}
 .ver .status{font-size:13px}
-.ver-go{justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;
+.ver-act{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ver-act .doc-link{font-size:12.5px;font-weight:500}
+.ver-go{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;
   border-bottom:2px solid transparent;padding-bottom:1px;transition:border-color .15s,color .15s}
 .ver-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 a.ver-go:hover{color:var(--teal-900);border-bottom-color:var(--gold)}
 .ver-soon{color:var(--slate);font-weight:500;font-size:13px}
 .ver.is-soon .ver-main b{color:#3E5559}
 .status-beta{color:#7A5AA6}
+.status-experimental{color:#B4532A}
 .foot-sub{margin-top:6px!important;padding-left:12px!important;border-left:1px solid rgba(255,255,255,.14);gap:4px!important;font-size:13px}
 
 /* placeholder rows for tools still in development */
@@ -199,11 +205,11 @@ a.ver-go:hover{color:var(--teal-900);border-bottom-color:var(--gold)}
 /* ---------------------------------------------------------------- RESPONSIVE */
 @media(max-width:1020px){
   .tool{grid-template-columns:56px 1fr;gap:18px 22px}
-  .tool .facts,.tool .tool-go{grid-column:2}
+  .tool .facts,.tool .tool-act{grid-column:2}
   .ver{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
   .ver .status{grid-column:1;grid-row:2}
-  .ver-go{grid-column:2;grid-row:1/3}
-  .tool-go{justify-self:start}
+  .ver-act{grid-column:2;grid-row:1/3}
+  .tool-act{justify-self:start;align-items:flex-start}
   .foot-grid{grid-template-columns:1fr 1fr}
   .about-grid{grid-template-columns:1fr;gap:40px}
 }
@@ -230,7 +236,7 @@ a.ver-go:hover{color:var(--teal-900);border-bottom-color:var(--gold)}
   .hero{padding-top:52px}
   .section{padding:64px 0}
   .tool{grid-template-columns:1fr}
-  .tool .facts,.tool .tool-go{grid-column:1}
+  .tool .facts,.tool .tool-act{grid-column:1}
   .versions{grid-column:1}
   .tool-ic{width:48px;height:48px}
   .facts div{grid-template-columns:76px 1fr}
